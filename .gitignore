@@ -3,3 +3,15 @@
 *.d
 *.exe
 CCMS
+
+# CMake builds and coverage reports
+/build/
+/build-mingw/
+/build-coverage/
+/coverage.html
+/coverage.*.html
+/coverage.css
+/coverage.js
+
+# Local order data
+/data/orders.json

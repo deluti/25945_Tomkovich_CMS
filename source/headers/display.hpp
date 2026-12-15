@@ -1,25 +1,12 @@
-// display.hpp
-
 #pragma once
-
-enum Key {
-    KEY_NONE = 0,
-    KEY_UP,
-    KEY_DOWN,
-    KEY_LEFT,
-    KEY_RIGHT,
-    KEY_ENTER,
-    KEY_QUIT
-};
-
-void InitInput();
-void RestoreInput();
-Key ReadKey();
-
-#include <vector>
+#include <functional>
 #include <string>
 
-// Вывод заголовка
-void PrintTitle();
-// Вывод селектора
-void PrintSelector(const std::vector<std::string>* lines, int selected);
+namespace ui {
+enum class Key { None, Up, Down, Left, Right, Enter, Quit };
+void clear();
+Key readKey();
+void render(const std::string& title, const std::function<void()>& content);
+void row(const std::string& text, bool selected = false);
+void hint(const std::string& text);
+}
